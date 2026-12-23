@@ -9,22 +9,36 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run typecheck && npm run lint"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "test": "tsx --conditions=react-server --test \"tests/*.test.ts\"",
+    "seed:demo": "tsx --conditions=react-server scripts/seed-demo.ts",
+    "setup:super-admin": "tsx --conditions=react-server scripts/setup-super-admin.ts",
+    "db:setup": "tsx --conditions=react-server scripts/db-setup.ts",
+    "db:local": "tsx scripts/mongo-local.ts"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^1.95.0",
+    "mongoose": "^9.13.6",
     "next": "16.5.3",
+    "nodemailer": "^11.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "mongodb-memory-server": "^12.1.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "engines": {
